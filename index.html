@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemical Exceptions Master Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --organic: #27ae60;
+            --inorganic: #e74c3c;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --page-bg: #f9f7f0;
+            --book-shadow: #bdc3c7;
+        }
+
+        body {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .book-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .book-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 550px;
+            background: var(--page-bg);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border-left: 8px solid;
+            margin-bottom: 20px;
+        }
+
+        .organic {
+            border-left-color: var(--organic);
+        }
+
+        .inorganic {
+            border-left-color: var(--inorganic);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid;
+            color: var(--dark);
+        }
+
+        .organic .section-title {
+            border-bottom-color: var(--organic);
+        }
+
+        .inorganic .section-title {
+            border-bottom-color: var(--inorganic);
+        }
+
+        .section-title i {
+            font-size: 1.8rem;
+            margin-right: 15px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+        }
+
+        .exception-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .exception-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .organic .exception-card {
+            border-left-color: var(--organic);
+        }
+
+        .inorganic .exception-card {
+            border-left-color: var(--inorganic);
+        }
+
+        .exception-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .normal, .exception, .mnemonic {
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-weight: bold;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .normal .label {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .exception .label {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .mnemonic .label {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .quick-reference {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-top: 8px solid var(--accent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .memory-techniques {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .technique {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .technique h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .highlight {
+            background-color: #fffacd;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .book-section {
+                min-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section-title i {
+                margin-bottom: 10px;
+            }
+        }
+
+        .bookmark {
+            position: absolute;
+            top: 0;
+            right: 20px;
+            width: 40px;
+            height: 70px;
+            background-color: var(--accent);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+        }
+
+        .organic .bookmark {
+            background-color: var(--organic);
+        }
+
+        .inorganic .bookmark {
+            background-color: var(--inorganic);
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-flask"></i> Chemical Exceptions Master Guide</h1>
+            <p class="subtitle">A comprehensive reference of organic and inorganic chemistry exceptions with memory techniques</p>
+        </header>
+
+        <div class="book-container">
+            <!-- Organic Chemistry Section -->
+            <section class="book-section organic">
+                <div class="bookmark"></div>
+                <div class="section-title">
+                    <i class="fas fa-seedling"></i>
+                    <h2>Organic Chemistry Exceptions</h2>
+                </div>
+                
+                <div class="exception-card">
+                    <div class="exception-title">
+                        <span>1. Carbocation Stability</span>
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div class="normal">
+                        <span class="label">Normal Order</span>
+                        3° > 2° > 1° > methyl
+                    </div>
+                    <div class="exception">
+                        <span class="label">Exceptions</span>
+                        Vinyl/aryl carbocations are less stable than alkyl; Bridgehead carbocations are unstable; Anti-aromatic systems destabilized
+                    </div>
+                    <div class="mnemonic">
+                        <span class="label">Memory Trick</span>
+                        <span class="highlight">"Vinyl cries at the bridge"</span> - vinyl and bridgehead are exceptions
+                    </div>
+                </div>
+                
+                <div class="exception-card">
+                    <div class="exception-title">
+                        <span>2. Markovnikov's Rule</span>
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="normal">
+                        <span class="label">Normal Rule</span>
+                        Proton adds to less substituted C, halide to more substituted
+                    </div>
+                    <div class="exception">
+                        <span class="label">Exceptions</span>
+                        Anti-Markovnikov with peroxide effect (HBr only); Hydroboration-oxidation (anti-Markovnikov, syn addition)
+                    </div>
+                    <div class="mnemonic">
+                        <span class="label">Memory Trick</span>
+                        <span class="highlight">"HBr Only, Peroxide Please"</span> (H.O.P.P.)
+                    </div>
+                </div>
+                
+                <div class="exception-card">
+                    <div class="exception-title">
+                        <span>3. Boiling Points</span>
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="normal">
+                        <span class="label">Normal Trend</span>
+                        Higher MW = higher boiling point
+                    </div>
+                    <div class="exception">
+                        <span class="label">Exceptions</span>
+                        Branching lowers bp; Hydrogen bonding dramatically increases bp; cis-isomers have higher bp than trans
+                    </div>
+                    <div class="mnemonic">
+                        <span class="label">Memory Trick</span>
+                        <span class="highlight">"Branches are cold, Bonds are bold"</span>
+                    </div>
+                </div>
+                
+                <div class="exception-card">
+                    <div class="exception-title">
+                        <span>4. Acidity Trends</span>
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="normal">
+                        <span class="label">Normal Order</span>
+                        sp > sp² > sp³ hybridization for attached H
+                    </div>
+                    <div class="exception">
+                        <span class="label">Exceptions</span>
+                        Cyclopentadiene (pKa ~16) more acidic than expected; Inductive effects can reverse trends
+                    </div>
+                    <div class="mnemonic">
+                        <span class="label">Memory Trick</span>
+                        <span class="highlight">"Cyclopenta cries acid tears"</span>
+                    </div>
+                </div>
+                
+                <div class="page-number">Page 1</div>
+            </section>
+            
+            <!-- Inorganic Chemistry Section -->
+            <section class="book-section inorganic">
+                <div class="bookmark"></div>
+                <div class="section-title">
+                    <i class="fas fa-mountain"></i>
+                    <h2>Inorganic Chemistry Exceptions</h2>
+                </div>
+                
+                <div class="exception-card">
+                    <div class="exception-title">
+                        <span>1. Ionization Energy</span>
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="normal">
+                        <span class="label">Normal Trend</span>
+                        Increases across period, decreases down group
+                    </div>
+                    <div class="exception">
+                        <span class="label">Exceptions</span>
+                        Group 13 < Group 2 (B < Be); Group 16 < Group 15 (O < N); Half-filled/filled stability (N > O, P > S)
+                    </div>
+                    <div class="mnemonic">
+                        <span class="label">Memory Trick</span>
+                        <span class="highlight">"Be Bold, Break rules"</span> and <span class="highlight">"Oxygen is Ornery"</span>
+                    </div>
+                </div>
+                
+                <div class="exception-card">
+                    <div class="exception-title">
+                        <span>2. Electron Affinity</span>
+                        <i class="fas fa-magnet"></i>
+                    </div>
+                    <div class="normal">
+                        <span class="label">Normal Trend</span>
+                        Increases across period
+                    </div>
+                    <div class="exception">
+                        <span class="label">Exceptions</span>
+                        Group 15 < Group 14 (N < C); Group 2 < Group 1 (Be < Li); Noble gases can form compounds
+                    </div>
+                    <div class="mnemonic">
+                        <span class="label">Memory Trick</span>
+                        <span class="highlight">"N says NO to extra electrons"</span>
+                    </div>
+                </div>
+                
+                <div class="exception-card">
+                    <div class="exception-title">
+                        <span>3. Melting Points</span>
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="normal">
+                        <span class="label">Normal Trend</span>
+                        Increases with bond strength
+                    </div>
+                    <div class="exception">
+                        <span class="label">Exceptions</span>
+                        Zn, Cd, Hg have low mp despite strong metallic bonds; Ga melts in hand (30°C)
+                    </div>
+                    <div class="mnemonic">
+                        <span class="label">Memory Trick</span>
+                        <span class="highlight">"Zinc Drinks Hot chocolate"</span> (Zn, Cd, Hg are liquid-ish)
+                    </div>
+                </div>
+                
+                <div class="exception-card">
+                    <div class="exception-title">
+                        <span>4. Oxidation States</span>
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="normal">
+                        <span class="label">Normal Rule</span>
+                        Follow group trends
+                    </div>
+                    <div class="exception">
+                        <span class="label">Exceptions</span>
+                        Fluorine always -1; Oxygen usually -2, except in peroxides (-1), superoxides (-½); Hydrogen usually +1, except in hydrides (-1)
+                    </div>
+                    <div class="mnemonic">
+                        <span class="label">Memory Trick</span>
+                        <span class="highlight">"F is Fickle"</span> (only -1), <span class="highlight">"O is Odd"</span> (multiple states)
+                    </div>
+                </div>
+                
+                <div class="page-number">Page 2</div>
+            </section>
+        </div>
+        
+        <!-- Quick Reference Table -->
+        <section class="quick-reference">
+            <h2><i class="fas fa-table"></i> Quick Reference Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phenomenon</th>
+                        <th>Normal Trend</th>
+                        <th>Key Exceptions</th>
+                        <th>Memory Hook</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ionization Energy</td>
+                        <td>Left→Right ↗️</td>
+                        <td>Be>B, N>O</td>
+                        <td>"B breaks, O obeys not"</td>
+                    </tr>
+                    <tr>
+                        <td>Electron Affinity</td>
+                        <td>Left→Right ↗️</td>
+                        <td>N<C, Be<Li</td>
+                        <td>"N negative to negatives"</td>
+                    </tr>
+                    <tr>
+                        <td>Acidity</td>
+                        <td>sp>sp²>sp³</td>
+                        <td>Cyclopentadiene</td>
+                        <td>"Cycle of acid"</td>
+                    </tr>
+                    <tr>
+                        <td>Solubility</td>
+                        <td>Follows rules</td>
+                        <td>PbCl₂ (hot water)</td>
+                        <td>"Lead likes it hot"</td>
+                    </tr>
+                    <tr>
+                        <td>Mp/Bp</td>
+                        <td>MW↑ = bp↑</td>
+                        <td>Branching↓, H-bonding↑</td>
+                        <td>"Branches chill, bonds boil"</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- Memory Techniques -->
+        <div class="memory-techniques">
+            <div class="technique">
+                <h3><i class="fas fa-brain"></i> Acrostics</h3>
+                <p><span class="highlight">CASH n' GOLD</span> for periodic trends exceptions:</p>
+                <ul>
+                    <li><strong>C</strong> - Configuration (half/full filled)</li>
+                    <li><strong>A</strong> - Anomalous pairs (O<N, S<P)</li>
+                    <li><strong>S</strong> - Subshell (s-p-d-f transitions)</li>
+                    <li><strong>H</strong> - Hydration energy</li>
+                    <li><strong>G</strong> - Group exceptions (13, 16)</li>
+                    <li><strong>O</strong> - Orbitals (shape matters)</li>
+                    <li><strong>L</strong> - Lone pairs (repulsion)</li>
+                    <li><strong>D</strong> - d-orbital participation</li>
+                </ul>
+            </div>
+            
+            <div class="technique">
+                <h3><i class="fas fa-book"></i> Mnemonic Devices</h3>
+                <ul>
+                    <li><span class="highlight">"BE a Good Boy, Nitrogen!"</span> - Beryllium exceptions, Boron weirdness, Nitrogen stability</li>
+                    <li><span class="highlight">"FONClBrISCH"</span> for electronegativity order</li>
+                    <li><span class="highlight">"Cats Need Puffy Socks"</span> for solubility: Carbonates, Nitrates, Phosphates, Sulfates (Group 1 soluble)</li>
+                    <li><span class="highlight">"Little Babies Bring Fun"</span> - Li, Be, B, F are special</li>
+                </ul>
+            </div>
+            
+            <div class="technique">
+                <h3><i class="fas fa-lightbulb"></i> Pattern Recognition</h3>
+                <ul>
+                    <li><strong>Group anomalies:</strong> Always check 1st member (Period 2)</li>
+                    <li><strong>Half-filled/filled subshells:</strong> Look for d⁵, d¹⁰, p³, p⁶, s²</li>
+                    <li><strong>Diagonal relationships:</strong> Li-Mg, Be-Al, B-Si</li>
+                    <li><strong>Inert pair effect:</strong> Increases down Groups 13, 14, 15</li>
+                </ul>
+                <p><strong>Pro Tip:</strong> Create your own "Exception Journal" with colorful drawings and personal analogies!</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Chemical Exceptions Master Guide | Created for Chemistry Students | <i class="fas fa-flask"></i></p>
+            <p>Remember: The weirder the memory hook, the better you'll remember!</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Add simple interactivity to cards
+        document.querySelectorAll('.exception-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+                setTimeout(() => {
+                    this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.05)';
+                }, 300);
+            });
+        });
+        
+        // Add page turning effect on section click
+        document.querySelectorAll('.book-section').forEach(section => {
+            section.addEventListener('click', function() {
+                this.style.transform = 'rotateY(10deg)';
+                setTimeout(() => {
+                    this.style.transform = 'rotateY(0deg)';
+                }, 300);
+            });
+        });
+        
+        // Highlight the current section when scrolling
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.book-section');
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    section.style.borderLeftWidth = '12px';
+                } else {
+                    section.style.borderLeftWidth = '8px';
+                }
+            });
+        });
+    </script>
+</body>
+  </html>
